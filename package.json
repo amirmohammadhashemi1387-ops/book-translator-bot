@@ -1,0 +1,23 @@
+{
+  "name": "book-translator-bot",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Telegram bot that translates PDF books using Cloudflare Workers, Workflows, R2, D1, Workers AI and Browser Run",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "migrate:local": "wrangler d1 migrations apply book-translator --local",
+    "migrate:remote": "wrangler d1 migrations apply book-translator --remote"
+  },
+  "dependencies": {
+    "@cloudflare/puppeteer": "^2.0.1",
+    "unpdf": "^3.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.175.0"
+  }
+}

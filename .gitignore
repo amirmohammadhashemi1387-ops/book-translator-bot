@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# Cloudflare / Wrangler local state
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# build output and logs
+dist/
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# NEVER commit secrets (bot token, API keys). They are stored as Cloudflare Secrets.
