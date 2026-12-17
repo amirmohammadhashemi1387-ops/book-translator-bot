@@ -1,0 +1,52 @@
+{
+  // Cloudflare Worker configuration. Replace the placeholder IDs after creating the resources
+  // (see README.md -> "Deployment").
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "book-translator-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Hourly maintenance: retention cleanup, stale drafts, counters pruning.
+  "triggers": { "crons": ["17 * * * *"] },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "book-translator",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "book-translator-files" }],
+  "ai": { "binding": "AI" },
+  "browser": { "binding": "BROWSER" },
+  "workflows": [
+    { "name": "book-translation", "binding": "BOOK_WORKFLOW", "class_name": "BookWorkflow" }
+  ],
+
+  // Bundle the Vazirmatn font (SIL OFL 1.1) as binary data so PDFs never depend on external CDNs.
+  "rules": [{ "type": "Data", "globs": ["**/*.woff2"], "fallthrough": true }],
+
+  // Non-secret tunables. Secrets (tokens / API keys) are set with `wrangler secret put`.
+  "vars": {
+    "MAX_DOWNLOAD_BYTES": "20971520",
+    "MAX_UPLOAD_BYTES": "52428800",
+    "MAX_PAGES": "600",
+    "MAX_ACTIVE_JOBS_PER_USER": "1",
+    "MAX_ACTIVE_JOBS_GLOBAL": "20",
+    "DAILY_JOBS_PER_USER": "3",
+    "USER_MESSAGES_PER_MINUTE": "30",
+    "USER_UPLOADS_PER_HOUR": "6",
+    "RETENTION_HOURS": "24",
+    "DRAFT_TTL_HOURS": "6",
+    "CHUNK_BATCH_SIZE": "3",
+    "MAX_CHUNK_TOKENS": "1500",
+    "PDF_PART_MAX_CHARS": "700000",
+    "BUDGET_ECONOMY_USD": "2",
+    "BUDGET_QUALITY_USD": "8",
+    "REJECT_ACTIVE_CONTENT": "true",
+    "OCR_PROVIDER": "none"
+  }
+}
