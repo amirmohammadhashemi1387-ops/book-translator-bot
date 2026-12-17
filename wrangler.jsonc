@@ -15,7 +15,7 @@
     {
       "binding": "DB",
       "database_name": "book-translator",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "8582fb54-ba0c-423b-be65-e9d893e4954a",
       "migrations_dir": "migrations"
     }
   ],
